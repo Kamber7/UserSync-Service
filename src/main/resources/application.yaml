@@ -5,7 +5,7 @@ spring:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/mydb
     username: admin
-    password: admin
+    password: 12345
   jpa:
     database-platform: org.hibernate.dialect.PostgreSQLDialect
     hibernate:
@@ -15,7 +15,3 @@ spring:
     properties:
       hibernate:
         format_sql: true
-
-  docker:
-    compose:
-      enabled: true
