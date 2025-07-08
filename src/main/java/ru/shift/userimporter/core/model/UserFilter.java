@@ -2,13 +2,9 @@ package ru.shift.userimporter.core.model;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Pattern;
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.Setter;
-import org.springframework.validation.annotation.Validated;
 
-@Validated
 @Getter
 @Setter
 public class UserFilter {
@@ -39,7 +35,7 @@ public class UserFilter {
     private String email;
 
     @Max(value = 1000, message = "Максимум 1000 символов")
-    private int limit = 50;
+    private int limit = 100;
 
     private int offset = 0;
 

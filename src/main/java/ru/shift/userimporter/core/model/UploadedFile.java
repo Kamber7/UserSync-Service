@@ -12,9 +12,10 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 
-@Getter @Setter @Entity
-
-@Table(name = "uploaded_file")
+@Getter
+@Setter
+@Entity
+@Table(name = "uploaded_files")
 public class UploadedFile {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

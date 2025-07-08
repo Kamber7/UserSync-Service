@@ -1,4 +1,4 @@
 package ru.shift.userimporter.api.dto;
 
-public record FileIdResponse(int fileId) {
+public record FileIdResponse(Long fileId) {
 }

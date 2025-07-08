@@ -7,7 +7,9 @@ import lombok.Setter;
 
 @Entity
 @Table(name = "file_processing_errors")
-@Getter @Setter @NoArgsConstructor
+@Getter
+@Setter
+@NoArgsConstructor
 public class ProcessingError {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
