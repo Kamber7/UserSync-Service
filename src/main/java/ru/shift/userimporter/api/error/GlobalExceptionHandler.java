@@ -5,7 +5,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import ru.shift.userimporter.core.exception.ClashException;
-import ru.shift.userimporter.core.model.FileErrorCode;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {

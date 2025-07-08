@@ -4,7 +4,6 @@ import org.springframework.web.multipart.MultipartFile;
 import ru.shift.userimporter.core.model.FileStatus;
 import ru.shift.userimporter.core.model.UploadedFile;
 
-import java.nio.file.Path;
 import java.util.List;
 
 public interface FileStorageService {
