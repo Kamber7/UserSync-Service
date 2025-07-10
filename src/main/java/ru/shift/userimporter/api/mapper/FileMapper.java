@@ -11,8 +11,8 @@ public interface FileMapper {
 
     @Mapping(target = "fileId", source = "id")
     @Mapping(target = "status", source = "fileStatus")
-    @Mapping(target = "statistic.insertedLinesCount", source = "insertedRows")
-    @Mapping(target = "statistic.updatedLinesCount", source = "updatedRows")
+    @Mapping(target = "statistic.insertedLinesCount", source = "insertedRows", defaultValue = "0")
+    @Mapping(target = "statistic.updatedLinesCount", source = "updatedRows", defaultValue = "0")
     @Mapping(target = "fileHash", source = "hash")
     FileResponse toFileResponse(UploadedFile file);
 

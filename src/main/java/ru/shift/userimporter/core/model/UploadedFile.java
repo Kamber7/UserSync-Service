@@ -1,16 +1,11 @@
 package ru.shift.userimporter.core.model;
 
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
+import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
 
+import java.time.LocalDate;
+import java.time.OffsetDateTime;
 
 @Getter
 @Setter
@@ -28,10 +23,10 @@ public class UploadedFile {
     @Column(name = "updated_rows")
     private Integer updatedRows;
 
-    @Column(name = "original_filename",length = 50, nullable = false)
+    @Column(name = "original_filename", length = 50, nullable = false)
     private String originalFilename;
 
-    @Column(name = "storage_path", length = 512,nullable = false)
+    @Column(name = "storage_path", length = 512, nullable = false)
     private String storagePath;
 
     @Enumerated(EnumType.STRING)
@@ -40,4 +35,29 @@ public class UploadedFile {
 
     @Column(name = "hash", length = 40, nullable = false)
     private String hash;
+
+    // Transient-поля для временного хранения данных пользователя из CSV (не сохраняются в БД)
+    @Transient
+    private String userFirstName;
+
+    @Transient
+    private String userLastName;
+
+    @Transient
+    private String userMiddleName;
+
+    @Transient
+    private String userEmail;
+
+    @Transient
+    private String userPhone;
+
+    @Transient
+    private LocalDate userBirthDate;
+
+    @Transient
+    private OffsetDateTime createdAt;
+
+    @Transient
+    private OffsetDateTime updatedAt;
 }

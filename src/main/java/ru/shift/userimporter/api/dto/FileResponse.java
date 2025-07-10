@@ -6,5 +6,5 @@ public record FileResponse(
     int fileId,
     FileStatus status,
     FileStatistic statistic,
-    int fileHash
+    String fileHash
 ){}

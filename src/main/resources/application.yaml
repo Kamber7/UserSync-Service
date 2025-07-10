@@ -1,6 +1,11 @@
+server:
+  port: 8090
 spring:
   application:
     name: user-importer
+  docker:
+    compose:
+      enabled: false  # Отключаем автоматический запуск Docker Compose
   datasource:
     driver-class-name: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5432/mydb

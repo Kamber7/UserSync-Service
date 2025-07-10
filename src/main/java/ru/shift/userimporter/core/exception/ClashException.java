@@ -1,18 +1,42 @@
 package ru.shift.userimporter.core.exception;
 
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
+import ru.shift.userimporter.core.model.ErrorCode;
 import ru.shift.userimporter.core.model.FileErrorCode;
 
 @Getter
-@RequiredArgsConstructor
 public class ClashException extends RuntimeException {
-    private final FileErrorCode errorCode;
+    private ErrorCode errorCode;
+    private FileErrorCode fileErrorCode;
     private final Exception originalException;
 
-    public ClashException(FileErrorCode errorCode, String message, Exception originalException) {
+    public ClashException(ErrorCode errorCode, String message, Exception originalException) {
         super(message);
         this.errorCode = errorCode;
         this.originalException = originalException;
+    }
+
+    public ClashException(FileErrorCode fileErrorCode, String message, Exception originalException) {
+        super(message);
+        this.fileErrorCode = fileErrorCode;
+        this.originalException = originalException;
+    }
+
+
+    public ClashException(ErrorCode errorCode, String message) {
+        this(errorCode, message, null);
+    }
+
+
+    public boolean isFileError() {
+        return fileErrorCode != null;
+    }
+
+    public boolean isValidationError() {
+        return errorCode != null;
+    }
+
+    public String getErrorCodeAsString() {
+        return isFileError() ? fileErrorCode.name() : errorCode.name();
     }
 }
