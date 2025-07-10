@@ -13,6 +13,7 @@ import ru.shift.userimporter.core.service.FileStorageService;
 import ru.shift.userimporter.core.util.FileUtils;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -28,19 +29,27 @@ public class FileStorageServiceImpl implements FileStorageService {
     @Override
     @Transactional
     public Long uploadFile(MultipartFile file) throws ClashException {
-        if (file == null || file.isEmpty()) {
+        if (file == null || isFileEmpty(file)) {
             throw new ClashException(FileErrorCode.FILE_EMPTY, "File is empty", null);
         }
 
+        String originalFilename = file.getOriginalFilename();
+
+        byte[] fileBytes;
         try {
-            String originalFilename = file.getOriginalFilename();
-            String fileHash = FileUtils.calculateFileHash(file.getBytes());
+            fileBytes = file.getBytes();
+        } catch (IOException e) {
+            throw new ClashException(FileErrorCode.FILE_STORAGE_ERROR, "Unable to read file content", e);
+        }
 
-            if (uploadedFileRepository.existsByHash(fileHash)) {
-                throw new ClashException(FileErrorCode.DUPLICATE_FILE,
-                        "File already exists", null);
-            }
+        String fileHash = FileUtils.calculateFileHash(fileBytes);
 
+        if (uploadedFileRepository.existsByHash(fileHash)) {
+            throw new ClashException(FileErrorCode.DUPLICATE_FILE,
+                    "File already exists", null);
+        }
+
+        try {
             if (!Files.exists(storageLocation)) {
                 Files.createDirectories(storageLocation);
             }
@@ -64,7 +73,6 @@ public class FileStorageServiceImpl implements FileStorageService {
         }
     }
 
-    // Остальные методы без изменений
     @Override
     public UploadedFile getFileById(Long fileId) throws ClashException {
         return uploadedFileRepository.findById(fileId)
@@ -78,5 +86,29 @@ public class FileStorageServiceImpl implements FileStorageService {
             return uploadedFileRepository.findAll();
         }
         return uploadedFileRepository.findByFileStatus(status);
+    }
+
+    private boolean isFileEmpty(MultipartFile file) {
+        try {
+            // Проверка размера файла
+            if (file == null || file.isEmpty() || file.getSize() == 0) {
+                return true;
+            }
+
+            // Проверка содержимого файла
+            byte[] bytes = file.getBytes();
+            if (bytes == null || bytes.length == 0) {
+                return true;
+            }
+
+            // Проверка на файлы только с BOM или пробелами
+            String content = new String(bytes, StandardCharsets.UTF_8)
+                    .replace("\uFEFF", "") // Удаляем BOM
+                    .trim();
+
+            return content.isEmpty();
+        } catch (IOException e) {
+            return true;
+        }
     }
 }

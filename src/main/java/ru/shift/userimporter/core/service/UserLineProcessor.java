@@ -18,19 +18,14 @@ public class UserLineProcessor {
 
     public ProcessLineResult processLine(String line) {
         try {
-            // Парсим строку CSV в объект UploadedFile
             UploadedFile fileData = CsvParser.parseLineToUploadedFile(line);
 
-            // Валидируем данные пользователя
-            userValidator.validate(fileData); // Изменил метод на validate
+            userValidator.validate(fileData);
 
-            // Ищем существующего пользователя по телефону
             Optional<User> existingUser = userRepository.findByPhone(fileData.getUserPhone());
 
-            // Создаем нового пользователя или используем существующего
             User user = existingUser.orElseGet(User::new);
 
-            // Обновляем данные пользователя
             user.setFirstName(fileData.getUserFirstName());
             user.setLastName(fileData.getUserLastName());
             user.setMiddleName(fileData.getUserMiddleName());
@@ -38,13 +33,11 @@ public class UserLineProcessor {
             user.setPhone(fileData.getUserPhone());
             user.setBirthDate(fileData.getUserBirthDate());
 
-            // Устанавливаем временные метки
             if (existingUser.isEmpty()) {
                 user.setCreatedAt(fileData.getCreatedAt());
             }
             user.setUpdatedAt(fileData.getUpdatedAt());
 
-            // Сохраняем пользователя
             userRepository.save(user);
 
             return new ProcessLineResult(existingUser.isPresent(), null);

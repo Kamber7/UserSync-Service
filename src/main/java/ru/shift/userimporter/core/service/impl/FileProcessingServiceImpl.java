@@ -1,6 +1,5 @@
 package ru.shift.userimporter.core.service.impl;
 
-import lombok.Getter;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Async;
@@ -97,7 +96,6 @@ public class FileProcessingServiceImpl implements FileProcessingService {
                 .collect(Collectors.toList());
     }
 
-    @Getter
     private static class FileProcessingStatistics {
         private final int insertedRows;
         private final int updatedRows;
@@ -107,5 +105,12 @@ public class FileProcessingServiceImpl implements FileProcessingService {
             this.updatedRows = updatedRows;
         }
 
+        public int getInsertedRows() {
+            return insertedRows;
+        }
+
+        public int getUpdatedRows() {
+            return updatedRows;
+        }
     }
 }
